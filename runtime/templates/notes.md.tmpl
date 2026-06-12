@@ -1,0 +1,37 @@
+---
+title: "{{ title }}"
+slug: {{ slug }}
+kind: {{ kind }}
+tags: [{% for tag in tags %}{{ tag }}{% if not loop.last %}, {% endif %}{% endfor %}]
+status: {{ status }}
+confidence: {{ confidence }}
+{% if source_refs %}source_refs:
+{% for ref in source_refs %}  - "{{ ref }}"
+{% endfor %}{% endif %}
+{% if related_notes %}related_notes:
+{% for note in related_notes %}  - "[[{{ note }}]]"
+{% endfor %}{% endif %}
+{% if parent_topic %}parent_topic: {{ parent_topic }}
+{% endif %}
+date_created: {{ date_created }}
+date_updated: {{ date_updated }}
+{% if date_last_reviewed %}date_last_reviewed: {{ date_last_reviewed }}
+{% endif %}
+review_count: {{ review_count }}
+---
+
+## 正文
+
+{{ body | default('') }}
+
+## 来源与证据
+
+{{ sources | default('') }}
+
+## 思考日志
+
+{{ thinking_log | default('') }}
+
+## 相关问题
+
+{{ questions | default('') }}

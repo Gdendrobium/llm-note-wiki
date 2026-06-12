@@ -1,0 +1,27 @@
+writers:
+  description: "Controls which tools/skills can write to which paths"
+  rules:
+    - path: wiki/notes/**
+      writers: [wiki, note, ingest, review]
+    - path: wiki/daily/**
+      writers: [wiki, journal]
+    - path: wiki/inbox/**
+      writers: [wiki, note]
+    - path: wiki/reading/**
+      writers: [wiki, ingest, note]
+    - path: wiki/topics/**
+      writers: [wiki, note, ingest]
+    - path: wiki/projects/**
+      writers: [wiki, note]
+    - path: wiki/sources/**
+      writers: [wiki, ingest]
+    - path: wiki/graph/**
+      writers: [wiki, check, review]
+    - path: wiki/index.md
+      writers: [wiki]
+    - path: wiki/log.md
+      writers: [wiki]
+    - path: raw/docs/**
+      writers: [ingest]
+    - path: raw/images/**
+      writers: [ingest]

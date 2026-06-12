@@ -1,0 +1,56 @@
+xref_rules:
+
+  - id: wikilink_to_related
+    description: "A [[wikilink]] in a note body implies the target should appear in related_notes"
+    forward:
+      kind: notes
+      source: body_wikilinks
+      target: notes
+    reverse:
+      kind: notes
+      field: related_notes
+      action: append_slug
+
+  - id: topic_keynotes_to_parent
+    description: "A note listed in topic.key_notes should have that topic as parent_topic"
+    forward:
+      kind: topics
+      field: key_notes
+      target: notes
+    reverse:
+      kind: notes
+      field: parent_topic
+      action: append_slug
+
+  - id: related_notes_symmetric
+    description: "If note A lists note B in related_notes, note B should list note A"
+    forward:
+      kind: notes
+      field: related_notes
+      target: notes
+    reverse:
+      kind: notes
+      field: related_notes
+      action: append_slug
+
+  - id: source_extracted_notes
+    description: "A note listed in source.extracted_notes should reference that source"
+    forward:
+      kind: source
+      field: extracted_notes
+      target: notes
+    reverse:
+      kind: notes
+      field: source_refs
+      action: append_slug
+
+  - id: topic_keysources
+    description: "A source listed in topic.key_sources should be cross-referenced"
+    forward:
+      kind: topics
+      field: key_sources
+      target: source
+    reverse:
+      kind: source
+      field: tags
+      action: noop

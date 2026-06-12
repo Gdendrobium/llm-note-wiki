@@ -1,0 +1,28 @@
+---
+title: "{{ title }}"
+slug: {{ slug }}
+date: {{ date }}
+log_type: {{ log_type }}
+tags: [{% for tag in tags %}{{ tag }}{% if not loop.last %}, {% endif %}{% endfor %}]
+status: {{ status }}
+---
+
+## 今日要点
+
+{{ highlights | default('') }}
+
+## 工作记录
+
+{{ work | default('') }}
+
+## 学习笔记
+
+{{ learning | default('') }}
+
+## 思考与反思
+
+{{ reflections | default('') }}
+
+## 明日计划
+
+{{ next_plan | default('') }}

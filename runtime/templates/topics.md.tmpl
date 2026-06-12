@@ -1,0 +1,33 @@
+---
+title: "{{ title }}"
+slug: {{ slug }}
+tags: [{% for tag in tags %}{{ tag }}{% if not loop.last %}, {% endif %}{% endfor %}]
+{% if parent_topic %}parent_topic: {{ parent_topic }}
+{% endif %}
+{% if subtopics %}subtopics:
+{% for topic in subtopics %}  - "[[{{ topic }}]]"
+{% endfor %}{% endif %}
+{% if key_notes %}key_notes:
+{% for note in key_notes %}  - "[[{{ note }}]]"
+{% endfor %}{% endif %}
+{% if key_sources %}key_sources:
+{% for src in key_sources %}  - "[[{{ src }}]]"
+{% endfor %}{% endif %}
+status: {{ status }}
+---
+
+## 概述
+
+{{ overview | default('') }}
+
+## 笔记地图
+
+{{ note_map | default('') }}
+
+## 学习路径
+
+{{ learning_path | default('') }}
+
+## 待探索
+
+{{ to_explore | default('') }}

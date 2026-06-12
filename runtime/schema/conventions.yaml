@@ -1,0 +1,58 @@
+conventions:
+
+  slug:
+    rules:
+      - "Lowercase ASCII only"
+      - "Spaces and punctuation replaced with hyphens"
+      - "Consecutive hyphens collapsed to one"
+      - "Leading/trailing hyphens stripped"
+      - "Max 80 characters"
+      - "Chinese characters transliterated to pinyin or translated to English"
+    examples:
+      - { input: "Attention 本质上是软查询", output: "attention-is-a-soft-lookup" }
+      - { input: "Why Positional Encoding?", output: "why-positional-encoding" }
+
+  dates:
+    format: "YYYY-MM-DD"
+    timezone: "local"
+    auto_set:
+      - "date_created: set once on creation, never changed"
+      - "date_updated: set on every save"
+
+  wikilinks:
+    syntax: "[[slug]]"
+    display: "[[slug|display text]]"
+    resolution: "Match slug against all entity directories"
+
+  frontmatter:
+    format: "YAML between --- delimiters"
+    encoding: "UTF-8"
+
+  file_naming:
+    pattern: "{slug}.md"
+    encoding: "UTF-8"
+    daily_pattern: "YYYY-MM-DD.md (daily), YYYY-Www.md (weekly), YYYY-MM.md (monthly)"
+
+  directories:
+    notes: wiki/notes/
+    daily: wiki/daily/
+    sources: wiki/sources/
+    topics: wiki/topics/
+    inbox: wiki/inbox/
+    reading: wiki/reading/
+    projects: wiki/projects/
+    graph: wiki/graph/
+
+  sections:
+    notes:
+      required_sections: ["正文"]
+      optional_sections: ["来源与证据", "思考日志", "相关问题"]
+    daily:
+      required_sections: []
+      optional_sections: ["今日要点", "工作记录", "学习笔记", "思考与反思", "明日计划"]
+    source:
+      required_sections: ["摘要"]
+      optional_sections: ["关键引文", "核心观点", "与其他资料的关联", "个人评价"]
+    topics:
+      required_sections: ["概述"]
+      optional_sections: ["笔记地图", "学习路径", "待探索"]

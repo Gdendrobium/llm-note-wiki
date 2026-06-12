@@ -1,0 +1,50 @@
+# ============================================================
+# Personal data — user's knowledge and source documents
+# These are the user's OWN notes, papers, books, etc.
+# They should NEVER be committed to the project repo.
+# ============================================================
+
+# Source documents (papers, books, web clippings, video notes)
+raw/
+
+# Wiki content — the user's personal knowledge base
+wiki/
+
+# ============================================================
+# Local configuration and secrets
+# ============================================================
+.env
+*.local.yaml
+.claude/settings.local.json
+
+# ============================================================
+# Python runtime artifacts
+# ============================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+
+# ============================================================
+# IDE and OS artifacts
+# ============================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ============================================================
+# Temporary files
+# ============================================================
+*.tmp
+*.bak

@@ -1,0 +1,204 @@
+entities:
+
+  # ------------------------------------------------------------------ #
+  #  Notes — the universal knowledge entity                              #
+  # ------------------------------------------------------------------ #
+  notes:
+    dir: wiki/notes/
+    description: >
+      Universal knowledge entity. The `kind` field distinguishes between
+      general notes, reading notes, ideas, questions, and how-tos.
+      Reading notes may also be placed in wiki/reading/ for organization.
+    fields:
+      title:
+        type: str
+        required: true
+      slug:
+        type: str
+        required: true
+      kind:
+        type: enum
+        values: [note, reading, idea, question, howto]
+        required: true
+        default: note
+        description: "Kind of note — determines which sections are most relevant"
+      tags:
+        type: list_str
+        required: true
+        default: []
+      status:
+        type: enum
+        values: [seed, growing, mature, archived]
+        required: true
+        default: seed
+      confidence:
+        type: enum
+        values: [hazy, forming, solid, clear]
+        required: true
+        default: forming
+      source_refs:
+        type: list_str
+        default: []
+        description: "Relative paths into raw/ or links to source entities"
+      related_notes:
+        type: list_link
+        to: notes
+        default: []
+      parent_topic:
+        type: link
+        to: topics
+      date_created:
+        type: date
+      date_updated:
+        type: date
+      date_last_reviewed:
+        type: date
+      review_count:
+        type: int
+        default: 0
+    lifecycle:
+      stages: [seed, growing, mature, archived]
+      transitions:
+        - { from: seed, to: growing }
+        - { from: growing, to: mature }
+        - { from: mature, to: archived }
+        - { from: mature, to: growing }
+        - { from: growing, to: seed }
+
+  # ------------------------------------------------------------------ #
+  #  Daily — journal entries (daily / weekly / monthly logs)            #
+  # ------------------------------------------------------------------ #
+  daily:
+    dir: wiki/daily/
+    description: >
+      Journal entries for daily logs, weekly reports, monthly reviews.
+      Filename convention: YYYY-MM-DD.md for daily, YYYY-Www.md for weekly,
+      YYYY-MM.md for monthly.
+    fields:
+      title:
+        type: str
+        required: true
+      slug:
+        type: str
+        required: true
+      date:
+        type: date
+        required: true
+      log_type:
+        type: enum
+        values: [daily, weekly, monthly]
+        required: true
+        default: daily
+      tags:
+        type: list_str
+        default: []
+      status:
+        type: enum
+        values: [draft, done, reviewed]
+        required: true
+        default: draft
+    lifecycle:
+      stages: [draft, done, reviewed]
+      transitions:
+        - { from: draft, to: done }
+        - { from: done, to: reviewed }
+
+  # ------------------------------------------------------------------ #
+  #  Source — track documents, books, papers you've read                #
+  # ------------------------------------------------------------------ #
+  source:
+    dir: wiki/sources/
+    description: >
+      Metadata pages for source documents (books, papers, articles, videos).
+      Tracks what you've read and what notes were extracted from each source.
+    fields:
+      title:
+        type: str
+        required: true
+      slug:
+        type: str
+        required: true
+      source_type:
+        type: enum
+        values: [book, paper, article, video, podcast, repo, course]
+        required: true
+      authors:
+        type: list_str
+        default: []
+      url:
+        type: str
+      file_path:
+        type: str
+        description: "Relative path into raw/ if a local copy exists"
+      status:
+        type: enum
+        values: [want-to-read, reading, finished, archived]
+        required: true
+        default: want-to-read
+      date_added:
+        type: date
+      date_finished:
+        type: date
+      rating:
+        type: int
+        description: "Personal rating 1-5"
+      extracted_notes:
+        type: list_link
+        to: notes
+        default: []
+      tags:
+        type: list_str
+        default: []
+    lifecycle:
+      stages: [want-to-read, reading, finished, archived]
+      transitions:
+        - { from: want-to-read, to: reading }
+        - { from: reading, to: finished }
+        - { from: finished, to: archived }
+        - { from: reading, to: want-to-read }
+
+  # ------------------------------------------------------------------ #
+  #  Topics — organizational index pages                                #
+  # ------------------------------------------------------------------ #
+  topics:
+    dir: wiki/topics/
+    description: >
+      Lightweight index pages that organize notes by subject.
+      Topics contain no knowledge themselves — they are maps, not territory.
+    fields:
+      title:
+        type: str
+        required: true
+      slug:
+        type: str
+        required: true
+      tags:
+        type: list_str
+        required: true
+        default: []
+      parent_topic:
+        type: link
+        to: topics
+      subtopics:
+        type: list_link
+        to: topics
+        default: []
+      key_notes:
+        type: list_link
+        to: notes
+        default: []
+      key_sources:
+        type: list_link
+        to: source
+        default: []
+      status:
+        type: enum
+        values: [exploring, studying, comfortable]
+        required: true
+        default: exploring
+    lifecycle:
+      stages: [exploring, studying, comfortable]
+      transitions:
+        - { from: exploring, to: studying }
+        - { from: studying, to: comfortable }
+        - { from: comfortable, to: studying }

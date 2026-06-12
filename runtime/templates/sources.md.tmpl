@@ -1,0 +1,43 @@
+---
+title: "{{ title }}"
+slug: {{ slug }}
+source_type: {{ source_type }}
+{% if authors %}authors:
+{% for author in authors %}  - "{{ author }}"
+{% endfor %}{% endif %}
+{% if url %}url: "{{ url }}"
+{% endif %}
+{% if file_path %}file_path: "{{ file_path }}"
+{% endif %}
+status: {{ status }}
+{% if date_added %}date_added: {{ date_added }}
+{% endif %}
+{% if date_finished %}date_finished: {{ date_finished }}
+{% endif %}
+{% if rating %}rating: {{ rating }}
+{% endif %}
+{% if extracted_notes %}extracted_notes:
+{% for note in extracted_notes %}  - "[[{{ note }}]]"
+{% endfor %}{% endif %}
+tags: [{% for tag in tags %}{{ tag }}{% if not loop.last %}, {% endif %}{% endfor %}]
+---
+
+## 摘要
+
+{{ summary | default('') }}
+
+## 关键引文
+
+{{ key_quotes | default('') }}
+
+## 核心观点
+
+{{ key_ideas | default('') }}
+
+## 与其他资料的关联
+
+{{ connections | default('') }}
+
+## 个人评价
+
+{{ personal_review | default('') }}

@@ -1,0 +1,58 @@
+edges:
+
+  # ------------------------------------------------------------------ #
+  #  Note-to-note relationships                                          #
+  # ------------------------------------------------------------------ #
+
+  relates:
+    endpoints: { from: notes, to: notes }
+    direction: symmetric
+    description: "General association between two notes"
+    attributes:
+      evidence: { type: str }
+
+  supports:
+    endpoints: { from: notes, to: notes }
+    direction: directed
+    description: "Note A provides evidence for Note B"
+    attributes:
+      evidence: { type: str }
+
+  contradicts:
+    endpoints: { from: notes, to: notes }
+    direction: symmetric
+    description: "Note A and Note B contain conflicting claims"
+    attributes:
+      evidence: { type: str }
+
+  develops:
+    endpoints: { from: notes, to: notes }
+    direction: directed
+    description: "Note A deepens or extends Note B"
+    attributes:
+      evidence: { type: str }
+
+  inspires:
+    endpoints: { from: notes, to: notes }
+    direction: directed
+    description: "Note A inspired the creation of Note B"
+    attributes:
+      evidence: { type: str }
+
+  answers:
+    endpoints: { from: notes, to: notes }
+    direction: directed
+    description: "Note A (typically kind:note/idea) answers Note B (kind:question)"
+    attributes:
+      evidence: { type: str }
+
+  # ------------------------------------------------------------------ #
+  #  Note-to-source relationships                                        #
+  # ------------------------------------------------------------------ #
+
+  references:
+    endpoints: { from: notes, to: source }
+    direction: directed
+    description: "Note A was derived from or cites Source B"
+    attributes:
+      evidence: { type: str }
