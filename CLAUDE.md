@@ -4,16 +4,26 @@
 
 这是一个个人知识 Wiki。你（Claude）是 wiki 的维护者，帮助用户管理笔记、日志、阅读记录、想法和资料。
 
+## 核心工作流
+
+用户在 **Obsidian** 中直接写笔记，通过技能与 wiki 交互：
+
+1. **写笔记** — 在 Obsidian 中直接编写 markdown 文件
+2. **同步状态** — 运行 `/scan` 检测新建和修改的笔记，更新活动日志
+3. **生成报告** — 运行 `/report` 从活动数据自动生成日报/周报
+
 ## 核心使用场景
 
 | 场景 | 用户做什么 | 你做什么 |
 |------|-----------|---------|
-| **做笔记** | 在 `wiki/notes/` 直接写笔记 | 帮助完善、关联、分类 |
-| **写日志** | 记录日报/周报 | 用 `/journal` 创建和整理 |
-| **阅读记录** | 读完一本书/论文 | 用 `/ingest` 提取笔记，创建 source |
-| **提问** | "我的 wiki 里有什么关于 X 的内容？" | 用 `/ask` 搜索并回答 |
-| **创造想法** | 记录灵感 | 用 `/note` 创建 kind:idea 笔记 |
-| **搜集资料** | 收藏 URL、文档 | 用 `/ingest` 导入并归档 |
+| **做笔记** | 在 Obsidian 中直接写笔记 | `/scan` 同步状态，`/note` 协助完善 |
+| **写日志** | 记录日报/周报 | `/report` 自动生成，或 `/journal` 手动写 |
+| **阅读记录** | 读完一本书/论文 | `/ingest` 提取笔记，创建 source |
+| **提问** | "我的 wiki 里有什么关于 X 的内容？" | `/ask` 搜索并回答 |
+| **创造想法** | 记录灵感 | `/note` 创建 kind:idea 笔记 |
+| **搜集资料** | 收藏 URL、文档 | `/ingest` 导入并归档 |
+| **同步状态** | 写完笔记后 | `/scan` 检测变化，更新活动日志 |
+| **查看报告** | 想知道今天/本周做了什么 | `/report` 生成日报/周报 |
 
 ## 目录结构
 
@@ -27,13 +37,16 @@ wiki/                    ← 所有 wiki 内容（gitignored，用户个人数�
 ├── projects/            ← 项目相关笔记
 ├── sources/             ← 源文档元数据页面（书、论文、文章的追踪卡片）
 └── graph/               ← 自动生成的图数据
+    ├── scan_state.json  ← /scan 的文件快照
+    ├── activity_log.jsonl ← /scan 的活动日志
+    └── edges.jsonl      ← 笔记间的关系边
 
 raw/                     ← 源文档文件（gitignored）
 ├── docs/                ← 文档（PDF、MD 等）
 └── images/              ← 图片
 
 runtime/                 ← Schema、模板、加载器（项目代码，tracked）
-tools/                   ← CLI 工具（项目代码，tracked）
+tools/                   ← CLI 工具（项目代码，tracked，由技能内部调用）
 .claude/skills/          ← 技能定义（项目代码，tracked）
 ```
 
@@ -64,63 +77,20 @@ tools/                   ← CLI 工具（项目代码，tracked）
 |----|------|------|
 | relates | symmetric | 通用关联 |
 | supports | directed | A 支持 B |
-| contradicts | symmetric | A 与 B 矛盾 |
+| contradicts | symmetric | A 和 B 矛盾 |
 | develops | directed | A 深化 B |
 | inspires | directed | A 启发 B |
 | answers | directed | A 回答了 B（question） |
 | references | directed | A 引用了 source B |
-
-## 工具使用
-
-```bash
-# 基础操作
-python tools/note_wiki.py init                        # 初始化目录结构
-python tools/note_wiki.py slug "标题"                  # 生成 slug
-python tools/note_wiki.py new "标题" --kind reading    # 创建笔记
-python tools/note_wiki.py read-meta wiki/notes/x.md   # 读取 frontmatter
-python tools/note_wiki.py set-meta wiki/notes/x.md confidence solid
-
-# 日志
-python tools/note_wiki.py daily "今天学了 transformer" # 创建今日日志
-python tools/note_wiki.py daily --append --section "学习笔记" "读了 attention 论文"
-
-# 快速捕获
-python tools/note_wiki.py inbox "突然想到的 idea"
-
-# 搜索与导航
-python tools/note_wiki.py search "transformer"        # 全文搜索
-python tools/note_wiki.py find notes --field kind --value question
-python tools/note_wiki.py backlinks my-note            # 反向链接
-python tools/note_wiki.py neighbors my-note --depth 2  # 图遍历
-python tools/note_wiki.py evolution my-note            # git 历史
-
-# 图操作
-python tools/note_wiki.py add-edge --from a --to b --type relates --evidence "..."
-
-# 查询
-python tools/note_wiki.py query review-queue --limit 10
-python tools/note_wiki.py query questions --unanswered
-python tools/note_wiki.py query stale --days 30
-python tools/note_wiki.py query orphan
-
-# 重建视图
-python tools/note_wiki.py rebuild-index
-python tools/note_wiki.py rebuild-review-queue
-python tools/note_wiki.py rebuild-timeline
-python tools/note_wiki.py compile-context --for general
-
-# 验证
-python tools/lint.py
-python tools/lint.py --fix
-python tools/note_wiki.py stats
-```
 
 ## 技能
 
 | 技能 | 场景 |
 |------|------|
 | `/note` | 创建或发展笔记 |
-| `/journal` | 写日志（日报/周报） |
+| `/scan` | 扫描 wiki 状态，检测新建/修改/删除的笔记 |
+| `/report` | 从活动数据生成日报/周报/月报 |
+| `/journal` | 手动写日志（日报/周报/月报） |
 | `/ingest` | 导入文档、创建 source、提取笔记 |
 | `/ask` | 向 wiki 提问、搜索、探索连接 |
 | `/review` | 复习会话 |
@@ -137,9 +107,10 @@ python tools/note_wiki.py stats
 
 ## Golden Rules
 
-1. 所有笔记/文档修改通过 `tools/note_wiki.py` 或直接写 markdown
+1. 所有操作通过技能驱动，用户不直接调用 CLI 工具
 2. 修改笔记时自动更新 `date_updated`
 3. `[[wikilinks]]` 是内部导航的主要方式
 4. 边存在 `wiki/graph/edges.jsonl` 中
 5. `raw/` 是只读的源文档存储
 6. UTF-8 编码
+7. 用户在 Obsidian 中写笔记后，通过 `/scan` 同步状态

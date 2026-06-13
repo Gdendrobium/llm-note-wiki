@@ -7,19 +7,15 @@ argument-hint: [--date YYYY-MM-DD] [--type daily|weekly|monthly]
 # Journal Skill
 
 Write daily logs, weekly reports, or monthly reviews.
+User can write manually in Obsidian or ask Claude to help compose.
 
 ## Daily Log
 
 1. **Create or open today's log**:
-   ```bash
-   python tools/note_wiki.py daily "<content>"
-   ```
-   If already exists, append:
-   ```bash
-   python tools/note_wiki.py daily --append --section "工作记录" "<content>"
-   ```
+   - Create `wiki/daily/YYYY-MM-DD.md` using the daily template structure
+   - If already exists, Read the existing content and append new entries
 
-2. **Help the user write**: Based on what they share, organize content into sections:
+2. **Organize content** into sections based on what the user shares:
    - **今日要点**: Key highlights of the day
    - **工作记录**: What was accomplished
    - **学习笔记**: What was learned
@@ -27,32 +23,38 @@ Write daily logs, weekly reports, or monthly reviews.
    - **明日计划**: Plans for tomorrow
 
 3. **Extract knowledge**: If the user mentions learning something significant:
-   - Suggest creating a separate note in `wiki/notes/`
+   - Suggest creating a separate note with `/note`
    - Link the daily log to the note with `[[slug]]`
 
 4. **Connect to topics**: If daily work relates to a topic, update the topic's key_notes
 
 ## Weekly Report
 
-1. Create with `--log-type weekly`:
-   ```bash
-   python tools/note_wiki.py daily --log-type weekly --date 2026-W24
-   ```
+Recommend the user run `/report --weekly` instead, which auto-generates from activity data.
 
-2. **Summarize the week**: Read daily logs from the week:
-   ```bash
-   python tools/note_wiki.py search "2026-06-"
-   ```
-
-3. **Structure**:
-   - 本周完成
-   - 本周学习
-   - 遇到的问题
-   - 下周计划
+If the user wants to write manually:
+1. Create `wiki/daily/YYYY-Www.md` with log_type: weekly
+2. Read daily logs from the week and summarize
+3. Structure: 本周完成, 本周学习, 遇到的问题, 下周计划
 
 ## Monthly Review
 
-1. Create with `--log-type monthly`
-2. **Review all weekly reports** from the month
-3. **Identify patterns**: What topics came up most? What was learned?
-4. **Update confidence**: Review notes created this month, suggest confidence updates
+Recommend the user run `/report --monthly` instead.
+
+If the user wants to write manually:
+1. Create `wiki/daily/YYYY-MM.md` with log_type: monthly
+2. Review all weekly reports from the month
+3. Identify patterns and suggest confidence updates
+
+## Recommended Workflow
+
+1. User writes notes in Obsidian throughout the day
+2. Run `/scan` to update wiki state (detects new/modified notes)
+3. Run `/report` to auto-generate daily/weekly report from activity
+4. Or run `/journal` to manually write reflections and plans
+
+## Difference from /report
+
+- `/journal`: User **writes** the log content (Claude helps organize)
+- `/report`: **Auto-generates** report from activity data (scan results)
+- They complement each other — use `/report` for facts, `/journal` for reflections
