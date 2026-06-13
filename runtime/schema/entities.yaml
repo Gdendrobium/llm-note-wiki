@@ -36,6 +36,11 @@ entities:
         values: [hazy, forming, solid, clear]
         required: true
         default: forming
+      authors:
+        type: list_str
+        required: true
+        default: []
+        description: "Note authors. Include 'Claude' if AI-written or AI-assisted."
       source_refs:
         type: list_str
         default: []

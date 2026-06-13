@@ -26,6 +26,7 @@ Import a document, create a source tracking page, and extract knowledge notes.
    - Generate slug
    - Create note in `wiki/notes/` (or `wiki/reading/` for reading notes)
    - Set `source_refs` to point to the source
+   - Set `authors: ["user", "Claude"]` (Claude extracts and writes)
    - Write body content
 6. **Link source to notes**: Add extracted note slugs to source's `extracted_notes`
 7. **Add edges**: Connect extracted notes with `relates` or `supports` edges

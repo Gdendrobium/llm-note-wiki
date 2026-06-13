@@ -21,7 +21,10 @@ Create or develop knowledge notes.
    ```
    Write to `wiki/notes/<slug>.md` (or `wiki/reading/` if kind=reading)
 4. **Set frontmatter**: kind, tags, status=seed, confidence=forming
-5. **Write body**: Capture the user's knowledge in 正文 section
+5. **Set authors**:
+   - If Claude writes the body content: `authors: ["user", "Claude"]`
+   - If the user provides the content and Claude only formats: `authors: ["user"]`
+6. **Write body**: Capture the user's knowledge in 正文 section
 6. **Connect**: Suggest edges to related existing notes
 7. **Log**: `python tools/note_wiki.py log "Created note: <slug>"`
 
@@ -30,7 +33,8 @@ Create or develop knowledge notes.
 1. **Read**: `python tools/note_wiki.py read-meta wiki/notes/<slug>.md`
 2. **Discuss**: What new understanding to add?
 3. **Update body**: Edit 正文 section
-4. **Update thinking log**: Append to 思考日志
+4. **Update authors**: If Claude contributed content, ensure "Claude" is in the `authors` list
+5. **Update thinking log**: Append to 思考日志
 5. **Update confidence**: If understanding deepened
 6. **Add edges**: Connect to related notes
 7. **Log**: `python tools/note_wiki.py log "Developed: <slug>"`

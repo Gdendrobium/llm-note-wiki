@@ -59,6 +59,7 @@ kind: note
 tags: [<union of input note tags>]
 status: seed
 confidence: forming
+authors: ["user", "Claude"]
 source_refs: []
 related_notes: [<all input note slugs>]
 parent_topic: <if input notes share a topic>
