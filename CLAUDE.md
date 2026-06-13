@@ -4,6 +4,16 @@
 
 这是一个个人知识 Wiki。你（Claude）是 wiki 的维护者，帮助用户管理笔记、日志、阅读记录、想法和资料。
 
+## 用户配置
+
+```yaml
+user_name: Gdendrobium
+ai_name: Claude
+```
+
+- `user_name`: 用户名，用于 `authors` 字段标识用户
+- `ai_name`: AI 名称，当 AI 参与写作时追加到 `authors`
+
 ## 核心工作流
 
 用户在 **Obsidian** 中直接写笔记，通过技能与 wiki 交互：
