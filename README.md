@@ -64,7 +64,7 @@ tools/              ← CLI 工具（tracked，由技能内部调用）
 | `/ingest` | 导入文档、创建 source、提取笔记 |
 | `/ask` | 向 wiki 提问、搜索、探索连接 |
 | `/review` | 复习会话 |
-| `/check` | 健康检查 |
+| `/lint` | 健康检查 |
 
 ## License
 

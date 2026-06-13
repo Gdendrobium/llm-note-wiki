@@ -1,5 +1,5 @@
 ---
-name: check
+name: lint
 description: Health check — run lint and report issues
 argument-hint: [--fix] [--json]
 ---

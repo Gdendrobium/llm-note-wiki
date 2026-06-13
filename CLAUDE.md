@@ -96,7 +96,7 @@ tools/                   ← CLI 工具（项目代码，tracked，由技能内�
 | `/ask` | 向 wiki 提问、搜索、探索连接 |
 | `/review` | 复习会话 |
 | `/synthesize` | 选中多篇笔记生成综合笔记 |
-| `/check` | 健康检查 |
+| `/lint` | 健康检查 |
 
 ## 约定
 
